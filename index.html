@@ -1,313 +1,615 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Welcome to Hydra</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>AIHUH · Premium Security</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        body {
-            background-color: #020a04;
-            color: #ffffff;
-            font-family: 'Montserrat', sans-serif;
-            min-height: 100vh; /* Изменено с height на min-height */
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between; /* Распределяет место */
-            overflow-x: hidden;
-            position: relative;
-            padding-bottom: 20px;
-        }
+body {
+  background: #03050a;
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
 
-        /* Живой фон (частицы на canvas) */
-        #canvas-bg {
-            position: fixed; /* Фиксируем на фоне */
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 0;
-            opacity: 0.6;
-        }
+/* СЛОЖНЫЙ ПРЕМИАЛЬНЫЙ ФОН */
+.bg-premium {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.15), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.15), transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.5), #03050a);
+}
 
-        /* Верхняя часть */
-        .header {
-            width: 100%;
-            padding: 60px 20px 20px;
-            text-align: center;
-            position: relative;
-            z-index: 10;
-            margin-top: 40px; /* Чуть отодвигаем от верха */
-            animation: appear 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            opacity: 0;
-            transform: translateY(-30px);
-        }
+/* Плавающие туманности */
+.nova {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: float 20s infinite ease-in-out alternate;
+}
+.nova-1 { width: 400px; height: 400px; background: #0ea5e9; top: -100px; left: -100px; animation-delay: 0s; }
+.nova-2 { width: 500px; height: 500px; background: #8b5cf6; bottom: -150px; right: -150px; animation-delay: -5s; }
+.nova-3 { width: 300px; height: 300px; background: #10b981; top: 40%; left: 50%; transform: translate(-50%, -50%); opacity: 0.15; animation-delay: -10s; }
 
-        @keyframes appear {
-            to { opacity: 1; transform: translateY(0); }
-        }
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, -40px) scale(1.1); }
+}
 
-        h1 {
-            font-size: 3em;
-            font-weight: 900;
-            margin-bottom: 0;
-            background: linear-gradient(to right, #ffffff, #66ff66, #00cc00, #ffffff);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1.2;
-            letter-spacing: 1px;
-            animation: shine 3s linear infinite;
-        }
+/* Золотая пыль (звезды) */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(2px 2px at 70% 30%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5), transparent);
+  background-size: 200px 200px;
+  opacity: 0.6;
+  animation: twinkle 4s infinite alternate;
+}
 
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
+@keyframes twinkle {
+  0% { opacity: 0.4; }
+  100% { opacity: 0.8; }
+}
 
-        /* Кнопки снизу */
-        .bottom-bar {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            z-index: 10;
-            animation: fadeIn 1s 1s forwards;
-            opacity: 0;
-            flex-wrap: wrap;
-            padding: 20px;
-            position: relative;
-            margin-top: auto; /* Прижимает блок к низу */
-            margin-bottom: 20px;
-        }
+.chat-container {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
 
-        @keyframes fadeIn {
-            to { opacity: 1; }
-        }
+.chat-container.visible { opacity: 1; }
 
-        .btn {
-            background: rgba(0, 255, 0, 0.05);
-            color: #66ff66;
-            border: 1px solid rgba(0, 255, 0, 0.4);
-            padding: 14px 20px;
-            border-radius: 30px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.95em;
-            font-weight: 700;
-            letter-spacing: 1px;
-            cursor: pointer;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            width: 220px; /* Фиксированная ширина */
-            max-width: calc(50% - 10px); /* Чтобы на мобилке было по 2 в ряд */
-        }
+/* Стеклянная шапка */
+.header {
+  padding: 12px 20px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
 
-        .btn:hover, .btn:active {
-            background: rgba(0, 255, 0, 0.2);
-            color: #fff;
-            box-shadow: 0 0 30px rgba(0, 255, 0, 0.6);
-            transform: translateY(-2px);
-            border-color: #66ff66;
-        }
+.header-top { display: flex; align-items: center; justify-content: space-between; }
+.header-left { display: flex; align-items: center; gap: 12px; }
 
-        /* Кнопки канала и бота */
-        .btn-tg {
-            border-color: rgba(0, 255, 0, 0.6);
-            color: #00ff00;
-            background: rgba(0, 255, 0, 0.1);
-        }
+.avatar {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+  animation: pulseGlow 3s infinite alternate;
+}
 
-        /* Модальное окно */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(10px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); }
+  100% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.6); }
+}
 
-        .modal-overlay.active { display: flex; opacity: 1; }
+.header h1 {
+  font-size: 1.15em;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(90deg, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-        .modal-content {
-            background: rgba(4, 20, 8, 0.95);
-            border: 1px solid rgba(0, 255, 0, 0.4);
-            border-radius: 20px;
-            padding: 35px;
-            max-width: 500px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-            text-align: left;
-            position: relative;
-            transform: scale(0.9);
-            transition: transform 0.3s ease;
-        }
+.header-sub {
+  font-size: 0.65em;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
 
-        .modal-overlay.active .modal-content { transform: scale(1); }
+.header-right { display: flex; gap: 8px; }
 
-        .close-btn {
-            position: absolute;
-            top: 10px; right: 15px;
-            background: none; border: none;
-            color: #66ff66; font-size: 2em; cursor: pointer;
-        }
+.header-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 0.8em;
+  cursor: pointer;
+  transition: 0.3s;
+}
 
-        .modal-title {
-            font-size: 1.4em; color: #66ff66;
-            margin-bottom: 15px; font-weight: 700;
-        }
+.header-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #38bdf8;
+}
 
-        .modal-content p, .modal-content ul {
-            color: #d1f2d1; line-height: 1.5;
-            font-size: 0.9em; margin-bottom: 15px;
-        }
-        .modal-content ul { margin-left: 20px; }
-        .modal-content b { color: #ffffff; }
+/* Стеклянная строка ключа */
+.key-bar {
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+}
 
-        /* Настройки для мобильных телефонов */
-        @media (max-width: 600px) {
-            h1 { font-size: 2em; }
-            .header { padding: 40px 15px 20px; }
-            .btn { 
-                padding: 14px 10px; 
-                font-size: 0.8em; 
-                width: calc(50% - 8px); /* Две кнопки в ряд */
-                max-width: none; 
-            }
-            .bottom-bar { gap: 16px; }
-            .modal-content { padding: 25px 15px; }
-        }
-    </style>
+.key-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  outline: none;
+  font-size: 0.85em;
+  padding: 4px 8px;
+}
+
+.key-bar input::placeholder { color: #64748b; }
+
+.key-bar button {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  color: #fff;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.8em;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+}
+
+.key-bar button:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(14, 165, 233, 0.6); }
+
+.key-hint {
+  font-size: 0.65em;
+  color: #64748b;
+  padding-left: 5px;
+}
+
+/* Чат */
+.chat-window {
+  flex: 1;
+  padding: 20px 20px 100px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message {
+  max-width: 90%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  font-size: 0.95em;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  animation: msgIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(15px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.message.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+}
+
+.message.ai {
+  align-self: flex-start;
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(10px);
+  color: #e2e8f0;
+  border-bottom-left-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.sources-bar {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.75em;
+  color: #94a3b8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.source-chip {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* Анимация загрузки */
+.typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 18px;
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+  width: fit-content;
+  animation: msgIn 0.3s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.typing-indicator span {
+  width: 6px;
+  height: 6px;
+  background: #38bdf8;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.4); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Стеклянное поле ввода */
+.input-area {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 16px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+input[type="text"] {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 1em;
+  outline: none;
+  transition: 0.3s;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
+}
+
+input[type="text"]:focus {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+button.send-btn {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  color: #fff;
+  border: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+}
+
+button.send-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(14, 165, 233, 0.6);
+}
+
+button.send-btn svg { width: 20px; height: 20px; fill: #fff; }
+
+/* Окно выбора языка (Премиум) */
+#lang-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 5, 10, 0.8);
+  backdrop-filter: blur(25px);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: opacity 0.5s;
+}
+
+#lang-screen.hidden { opacity: 0; pointer-events: none; }
+
+.lang-header { text-align: center; margin-bottom: 30px; }
+
+.lang-header h2 {
+  font-size: 2.8em;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff, #38bdf8, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.3));
+}
+
+.lang-header p { color: #94a3b8; font-size: 1em; }
+
+.lang-container {
+  width: 100%;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.lang-btn {
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 16px;
+  border-radius: 16px;
+  font-size: 0.95em;
+  font-weight: 600;
+  color: #cbd5e1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s;
+}
+
+.lang-btn:hover {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.4);
+  transform: translateY(-3px) scale(1.02);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+}
+
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 0.9em;
+  opacity: 0;
+  transition: 0.3s;
+  z-index: 2000;
+  pointer-events: none;
+  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+}
+
+.toast.show { opacity: 1; }
+
+.attach-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 46px; height: 46px;
+  border-radius: 14px;
+  cursor: pointer;
+  display: flex; justify-content: center; align-items: center;
+  flex-shrink: 0; font-size: 1.2em;
+}
+input[type="file"] { position: absolute; width: 0; height: 0; opacity: 0; }
+.file-chip {
+  position: absolute;
+  left: 16px;
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 32px);
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+  font-size: 0.8em;
+}
+.file-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-chip button { background: none; border: none; color: #fca5a5; cursor: pointer; font-size: 1em; }
+</style>
 </head>
 <body>
+<!-- Премиальный фон -->
+<div class="bg-premium">
+  <div class="nova nova-1"></div>
+  <div class="nova nova-2"></div>
+  <div class="nova nova-3"></div>
+  <div class="stars"></div>
+</div>
 
-    <canvas id="canvas-bg"></canvas>
+<div class="toast" id="toast"></div>
 
-    <div class="header">
-        <h1>Добро пожаловать в Hydra</h1>
-    </div>
+<!-- Экран выбора языка -->
+<div id="lang-screen">
+  <div class="lang-header">
+    <h2>AIHUH</h2>
+    <p>Выберите язык / Select Language</p>
+  </div>
+  <div class="lang-container" id="langList"></div>
+</div>
 
-    <div class="bottom-bar">
-        <button class="btn" onclick="openModal()">О HYDRA</button>
-        <a href="https://t.me/HYDRASEARCH" target="_blank" rel="noopener noreferrer" class="btn btn-tg">Канал</a>
-        <a href="https://t.me/inimhydra_bot" target="_blank" rel="noopener noreferrer" class="btn btn-tg">Бот</a>
-        <button class="btn" onclick="window.location.href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'">От создателя</button>
-    </div>
-
-    <!-- Модальное окно (О HYDRA) -->
-    <div class="modal-overlay" id="infoModal" onclick="closeModal(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <button class="close-btn" onclick="closeModal()">×</button>
-            
-            <div class="modal-title">HYSTICK. Твой стиль. Твои правила.</div>
-            <p>
-                Создавай анимированные стикеры и эмодзи с любым текстом — ник, имя, любимая фраза. Всё делается прямо в боте, без сторонних программ.
-            </p>
-            
-            <p><b>Что внутри:</b></p>
-            <ul>
-                <li>80 шаблонов.</li>
-                <li>Анимированные стикеры и эмодзи с твоим текстом.</li>
-                <li>Поиск и превью перед сохранением.</li>
-                <li>Избранное и управление паками.</li>
-            </ul>
-
-            <p><b>Режимы:</b></p>
-            <ul>
-                <li><b>Батлы.</b> Показывай работы, голосуй, забирай звёзды и эксклюзивные шаблоны.</li>
-                <li><b>Лов юзернеймов.</b> Лови красивые короткие имена для профиля, собирай коллекции, открывай новые рамки.</li>
-            </ul>
-
-            <p>
-                <b>Бонусы:</b> приглашай друзей, вводи промокоды. При оплате через владельца после подтверждения на внутренний баланс придёт ещё +10 звёзд.
-            </p>
+<!-- Основной чат -->
+<div class="chat-container" id="chat-container">
+  <div class="header">
+    <div class="header-top">
+      <div class="header-left">
+        <div class="avatar">🕊️</div>
+        <div>
+          <h1>AIHUH</h1>
+          <div class="header-sub">Premium · Security</div>
         </div>
+      </div>
+      <div class="header-right">
+        <button class="header-btn" onclick="openLangScreen()">🗣 Язык</button>
+        <button class="header-btn" onclick="clearChat()">🗑</button>
+      </div>
     </div>
+    
+    <div class="key-bar">
+      <input type="password" id="keyInput" placeholder="Вставь любой API-ключ">
+      <button onclick="saveKey()">ОК</button>
+    </div>
+    <div class="key-hint" id="keyHint"></div>
+  </div>
+  
+  <div class="chat-window" id="chatWindow"></div>
 
-    <script>
-        function openModal() {
-            document.getElementById('infoModal').classList.add('active');
-        }
+  <div class="file-chip" id="fileChip"></div>
 
-        function closeModal(event) {
-            if (event && event.target.id !== 'infoModal') return;
-            document.getElementById('infoModal').classList.remove('active');
-        }
+  <div class="input-area">
+    <label class="attach-btn" for="fileInput" title="Скриншот или текстовый файл">📎</label>
+    <input type="file" id="fileInput" accept="image/*,.txt,.log,.json,.xml,.csv,.md,.html,.js,.py,.sh,.bat,.ps1,.ini,.conf,text/*" onchange="handleFile(event)">
+    <input type="text" id="userInput" placeholder="Опиши проблему..." onkeypress="if(event.key==='Enter') sendMessage()">
+    <button class="send-btn" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
 
-        // --- Живой фон ---
-        const canvas = document.getElementById('canvas-bg');
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let particles = [];
+<script>
+const STORAGE_KEY = 'AIHUH_UNIVERSAL_KEY';
+const chatWindow = document.getElementById('chatWindow');
+const userInput = document.getElementById('userInput');
+const toast = document.getElementById('toast');
+const keyInput = document.getElementById('keyInput');
+const keyHint = document.getElementById('keyHint');
+const langList = document.getElementById('langList');
+const fileInput = document.getElementById('fileInput');
+const fileChip = document.getElementById('fileChip');
+let history = [];
+let currentLang = 'ru';
+let pendingFile = null;
+let busy = false;
 
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
+const LANGS = {
+  ru: { name: '🇷🇺 Русский', greeting: 'Привет! Я AIHUH (Премиум). Вставь любой API-ключ сверху (я сам определю сервис) и задай вопрос. Можно прикрепить скриншот или текстовый файл (📎).', placeholder: 'Опиши проблему...' },
+  en: { name: '🇺🇸 English', greeting: 'Hi! I am AIHUH Premium. Paste any API key above (I detect the service) and ask. You can attach a screenshot or text file (📎).', placeholder: 'Describe issue...' },
+  uz: { name: '🇺🇿 O\'zbekcha', greeting: 'Salom! Men AIHUH Premium. API kalitni kiritib, savol bering.', placeholder: 'Muammoni yozing...' },
+  de: { name: '🇩🇪 Deutsch', greeting: 'Hallo! Ich bin AIHUH Premium.', placeholder: 'Problem beschreiben...' },
+  es: { name: '🇪🇸 Español', greeting: '¡Hola! Soy AIHUH Premium.', placeholder: 'Describe el problema...' },
+  fr: { name: '🇫🇷 Français', greeting: 'Salut! Je suis AIHUH Premium.', placeholder: 'Décrivez le problème...' }
+};
 
-        class Particle {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 1;
-                this.vy = (Math.random() - 0.5) * 1;
-                this.size = Math.random() * 2 + 1;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                if (this.x < 0 || this.x > width) this.vx *= -1;
-                if (this.y < 0 || this.y > height) this.vy *= -1;
-            }
-            draw() {
-                ctx.fillStyle = 'rgba(0, 255, 0, 0.5)';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
+// ---------- утилиты ----------
+function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+// fetch с таймаутом БЕЗ AbortController (signal ломается в некоторых окружениях)
+function fetchWithTimeout(url, options, ms) {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('Таймаут запроса')), ms);
+    fetch(url, options).then(
+      (r) => { clearTimeout(t); resolve(r); },
+      (e) => { clearTimeout(t); reject(e); }
+    );
+  });
+}
+function showToast(text) { toast.textContent = text; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
 
-        for (let i = 0; i < 50; i++) {
-            particles.push(new Particle());
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, width, height);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 150) {
-                        ctx.strokeStyle = `rgba(0, 255, 0, ${1 - dist / 150})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animate);
-        }
-        animate();
-    </script>
-</body>
-</html>
+// ---------- провайдеры ----------
+// kind: 'openai' (совместимый формат) или 'anthropic'
+const PROVIDERS = {
+  groq: { label: 'Groq', kind: 'openai', vision: true,
+    url: 'https://api.groq.com/openai/v1/chat/completions', modelsUrl: 'https://api.groq.com/openai/v1/models',
+    text: ['llama-3.3-70b-versatile', 'openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'llama-3.1-8b-instant'],
+    visionModels: ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct'],
+    prefer: [/^llama-3\.3-70b/, /gpt-oss-120b/, /gpt-oss-20b/, /llama-3\.1-8b/, /llama-4/, /qwen3/, /kimi/],
+    bad: /whisper|tts|guard|orpheus|playai|embed|safeguard|compound/i, isVision: /llama-4|scout|maverick|vision|-vl/i },
+  openrouter: { label: 'OpenRouter', kind: 'openai', vision: true,
+    url: 'https://openrouter.ai/api/v1/chat/completions', modelsUrl: 'https://openrouter.ai/api/v1/models',
+    text: ['openrouter/free', 'meta-llama/llama-3.3-70b-instruct:free'], visionModels: ['openrouter/free'],
+    only: /:free$/, prefer: [/llama-3\.3-70b/, /gpt-oss/, /gemma/, /qwen/], head: ['openrouter/free'] },
+  gemini: { label: 'Google Gemini', kind: 'openai', vision: true,
+    url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    text: ['gemini-flash-latest', 'gemini-2.5-flash'], visionModels: ['gemini-flash-latest', 'gemini-2.5-flash'] },
+  openai: { label: 'OpenAI', kind: 'openai', vision: true,
+    url: 'https://api.openai.com/v1/chat/completions', modelsUrl: 'https://api.openai.com/v1/models',
+    text: ['gpt-4o-mini', 'gpt-4.1-mini'], visionModels: ['gpt-4o-mini', 'gpt-4.1-mini'],
+    only: /^(gpt|chatgpt|o\d)/, bad: /audio|realtime|transcribe|tts|image|search|instruct|codex|embed|moderation/i,
+    prefer: [/^gpt-4o-mini$/, /^gpt-4\.1-mini$/, /^gpt-5-mini/, /^gpt-4o$/, /^gpt-4\.1$/], isVision: /^(gpt-4o|gpt-4\.1|gpt-5)/ },
+  anthropic: { label: 'Anthropic Claude', kind: 'anthropic', vision: true,
+    url: 'https://api.anthropic.com/v1/messages', modelsUrl: 'https://api.anthropic.com/v1/models',
+    text: ['claude-sonnet-4-5', 'claude-haiku-4-5'], visionModels: ['claude-sonnet-4-5', 'claude-haiku-4-5'],
+    prefer: [/sonnet/, /haiku/, /opus/] },
+  xai: { label: 'xAI Grok', kind: 'openai', vision: false,
+    url: 'https://api.x.ai/v1/chat/completions', modelsUrl: 'https://api.x.ai/v1/models',
+    text: ['grok-4-fast', 'grok-3-mini'], bad: /image|imagine|video|vision/i, prefer: [/fast/, /mini/, /grok/] },
+  deepseek: { label: 'DeepSeek', kind: 'openai', vision: false,
+    url: 'https://api.deepseek.com/chat/completions', modelsUrl: 'https://api.deepseek.com/models',
+    text: ['deepseek-chat', 'deepseek-reasoner'], prefer: [/deepseek-chat/, /deepseek-reasoner/] },
+  cerebras: { label: 'Cerebras', kind: 'openai', vision: false,
+    url: 'https://api.cerebras.ai/v1/chat/completions', modelsUrl: 'https://api.cerebras.ai/v1/models',
+    text: ['llama-3.3-70b', 'gpt-oss-120b'], prefer: [/llama-3\.3-70b/, /gpt-oss/, /llama/] },
+  nvidia: { label: 'NVIDIA', kind: 'openai', vision: false,
+    url: 'https://integrate.api.nvidia.com/v1/chat/completions', modelsUrl: 'https://integrate.api.nvidia.com/v1/models',
+    text: ['meta/llama-3.3-70b-instruct'], bad: /embed|rerank|vision|vl|clip|guard|reward|parse/i, prefer: [/llama-3\.3-70b/, /llama/, /nemotron/] },
+  perplexity: { label: 'Perplexity', kind: 'openai', vision: false,
+    url: 'https://api.perplexity.ai/chat/completions', text: ['sonar', 'sonar-pro'] },
+  huggingface: { label: 'Hugging Face', kind: 'openai', vision: false,
+    url: 'https://router.huggingface.co/v1/chat/completions', modelsUrl: 'https://router.huggingface.co/v1/models',
+    text: ['meta-llama/Llama-3.3-70B-Instruct'], prefer: [/Llama-3\.3-70B/i, /Qwen/i] },
+  mistral: { label: 'Mistral', kind: 'openai', vision: false,
+    url: 'https://api.mistral.ai/v1/chat/completions', modelsUrl: 'https://api.mistral.ai/v1/models',
+    text: ['mistral-small-latest'], bad: /embed|moderation|ocr|codestral-embed/i, prefer: [/small/, /medium/, /large/] },
+  together: { label: 'Together AI', kind: 'openai', visio
