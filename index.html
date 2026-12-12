@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Welcome to Hydra</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap');
@@ -16,6 +16,7 @@
             height: 100vh;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
             overflow: hidden;
             position: relative;
         }
@@ -31,7 +32,7 @@
         /* Верхняя часть */
         .header {
             width: 100%;
-            padding: 80px 20px 40px;
+            padding: 60px 20px 20px;
             text-align: center;
             position: relative;
             z-index: 10;
@@ -45,19 +46,17 @@
         }
 
         h1 {
-            font-size: 4em;
+            font-size: 3em; /* Уменьшен размер */
             font-weight: 900;
             margin-bottom: 0;
-            /* Градиент */
             background: linear-gradient(to right, #ffffff, #66ff66, #00cc00, #ffffff);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            line-height: 1.1;
-            letter-spacing: 2px;
-            /* Анимация переливания */
+            line-height: 1.2;
+            letter-spacing: 1px;
             animation: shine 3s linear infinite;
-            text-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+            text-shadow: 0 0 30px rgba(0, 255, 0, 0.2);
         }
 
         @keyframes shine {
@@ -66,17 +65,16 @@
 
         /* Кнопки снизу */
         .bottom-bar {
-            position: absolute;
-            bottom: 50px;
             width: 100%;
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 12px;
             z-index: 10;
             animation: fadeIn 1s 1s forwards;
             opacity: 0;
             flex-wrap: wrap;
-            padding: 0 20px;
+            padding: 0 20px 40px; /* Отступ снизу */
+            position: relative;
         }
 
         @keyframes fadeIn {
@@ -87,12 +85,12 @@
             background: rgba(0, 255, 0, 0.05);
             color: #66ff66;
             border: 1px solid rgba(0, 255, 0, 0.4);
-            padding: 16px 30px;
+            padding: 14px 25px;
             border-radius: 30px;
             font-family: 'Montserrat', sans-serif;
-            font-size: 1em;
+            font-size: 0.95em;
             font-weight: 700;
-            letter-spacing: 1.5px;
+            letter-spacing: 1px;
             cursor: pointer;
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -162,7 +160,7 @@
             background: rgba(4, 20, 8, 0.95);
             border: 1px solid rgba(0, 255, 0, 0.4);
             border-radius: 20px;
-            padding: 40px;
+            padding: 35px;
             max-width: 500px;
             width: 90%;
             max-height: 80vh;
@@ -199,9 +197,9 @@
         .close-btn:hover { color: #fff; transform: rotate(90deg) scale(1.2); }
 
         .modal-title {
-            font-size: 1.6em;
+            font-size: 1.5em;
             color: #66ff66;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             font-weight: 700;
             text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
         }
@@ -209,19 +207,20 @@
         .modal-content p, .modal-content ul {
             color: #d1f2d1;
             line-height: 1.6;
-            font-size: 0.95em;
+            font-size: 0.9em;
             margin-bottom: 15px;
         }
         .modal-content ul { margin-left: 20px; }
         .modal-content li { margin-bottom: 8px; }
         .modal-content b { color: #ffffff; }
 
+        /* Настройки для телефонов */
         @media (max-width: 600px) {
-            h1 { font-size: 2.2em; }
-            .header { padding: 50px 20px 20px; }
-            .bottom-bar { gap: 10px; bottom: 20px; }
-            .btn { padding: 14px 20px; font-size: 0.85em; width: calc(50% - 5px); }
-            .modal-content { padding: 30px 20px; }
+            h1 { font-size: 2em; }
+            .header { padding: 40px 15px 20px; }
+            .btn { padding: 12px 20px; font-size: 0.8em; width: calc(50% - 6px); } /* По 2 кнопки в ряд */
+            .bottom-bar { gap: 12px; padding: 0 15px 30px; }
+            .modal-content { padding: 25px 20px; }
         }
     </style>
 </head>
@@ -326,7 +325,6 @@
         function animate() {
             ctx.clearRect(0, 0, width, height);
             
-            // Рисуем связи
             for (let i = 0; i < particles.length; i++) {
                 particles[i].update();
                 particles[i].draw();
